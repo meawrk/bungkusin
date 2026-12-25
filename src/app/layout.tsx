@@ -4,6 +4,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Bungkusin",
   description: "Nikmati ChatGPT, Canva, Netflix, Viu, dan Vidio dalam satu langganan praktis.",
+  icons: {
+    icon: "/logo-bungkusin.png",
+    apple: "/logo-bungkusin.png",
+  },
 };
 
 export default function RootLayout({
