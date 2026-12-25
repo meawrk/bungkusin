@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bungkusin Portal</title>
+  <link href="https://fonts.cdnfonts.com/css/product-sans" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Product Sans", -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { width: 356px; min-height: 410px; background: #060913 radial-gradient(circle at 50% 0%, rgba(79,140,255,0.22), transparent 65%); color: #fff; padding: 10px; }
+    .glass-shell { min-height: 390px; display: flex; flex-direction: column; justify-content: center; border-radius: 18px; background: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.02)); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.18); padding: 16px; }
+    .header { position: relative; display: flex; align-items: center; justify-content: center; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 16px; }
+    .header.logged-in { justify-content: flex-start; }
+    .btn-out-pos { position: absolute; right: 0; display: flex; align-items: center; gap: 6px; }
+    .theme-btn { background: rgba(255,255,255,0.08); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.12); width: 26px; height: 26px; border-radius: 999px; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+    /* Light Mode */
+    body.light { background: #f4f7fb radial-gradient(circle at 50% 0%, rgba(79,140,255,0.18), transparent 65%); color: #0f172a; }
+    body.light .glass-shell { background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(255,255,255,0.6)); border-color: rgba(15,23,42,0.1); box-shadow: 0 8px 32px rgba(15,23,42,0.08), inset 0 1px 0 rgba(255,255,255,0.9); }
+    body.light .header { border-bottom-color: rgba(15,23,42,0.1); }
+    body.light input { background: rgba(15,23,42,0.04); border-color: rgba(15,23,42,0.14); color: #0f172a; }
+    body.light .btn { color: #ffffff; }
+    body.light .btn-out, body.light .theme-btn { background: rgba(15,23,42,0.06); color: #334155; border-color: rgba(15,23,42,0.12); }
+    body.light .app-card { background: rgba(255,255,255,0.7); border-color: rgba(15,23,42,0.1); color: #0f172a; }
+    body.light .modal-box { background: #ffffff; border-color: rgba(15,23,42,0.12); color: #0f172a; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15px; }
+    .logo { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg, #7cb3ff, #4f8cff); color: #060913; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+    .badge { font-size: 10px; padding: 3px 8px; border-radius: 999px; background: rgba(79,140,255,0.15); border: 1px solid rgba(124,179,255,0.35); color: #7cb3ff; }
+    input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: #fff; font-size: 12px; margin-bottom: 10px; outline: none; }
+    input:focus { border-color: #7cb3ff; }
+    .btn { width: 100%; padding: 10px; border-radius: 10px; border: none; background: linear-gradient(90deg, #7cb3ff, #4f8cff); color: #060913; font-weight: 500; font-size: 12px; cursor: pointer; }
+    .btn-out { background: rgba(255,255,255,0.08); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.12); padding: 4px 10px; border-radius: 8px; font-size: 11px; cursor: pointer; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; max-height: 260px; overflow-y: auto; }
+    .app-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 10px 6px; text-align: center; cursor: pointer; transition: 0.2s; color: #fff; }
+    .app-card:hover { border-color: #7cb3ff; background: rgba(79,140,255,0.12); }
+    .app-icon { width: 32px; height: 32px; border-radius: 8px; background: rgba(124,179,255,0.2); color: #7cb3ff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px; margin: 0 auto 6px; }
+    .app-name { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .err { color: #f87171; font-size: 11px; margin-bottom: 8px; }
+    .hidden { display: none !important; }
+    .grid::-webkit-scrollbar { width: 5px; }
+    .grid::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); border-radius: 999px; }
+    .grid::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 999px; }
+    .grid::-webkit-scrollbar-thumb:hover { background: rgba(124,179,255,0.45); }
+    .footer-link { display: block; text-align: center; margin-top: 12px; font-size: 11px; color: #7cb3ff; text-decoration: none; }
+    .footer-link:hover { text-decoration: underline; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal-box { width: 100%; border-radius: 16px; background: #060913; border: 1px solid rgba(255,255,255,0.16); padding: 16px; box-shadow: 0 12px 32px rgba(0,0,0,0.5); }
+  </style>
+</head>
+<body>
+  <div class="glass-shell">
+  <div class="header">
+    <div class="brand">
+      <img src="logo.png" alt="Bungkusin" style="width:26px; height:26px; object-fit:contain;" />
+      <span>Bungkusin</span>
+    </div>
+    <div class="btn-out-pos">
+      <button id="themeBtn" class="theme-btn" title="Ganti Tema">☀️</button>
+      <button id="logoutBtn" class="btn-out hidden">Keluar</button>
+    </div>
+  </div>
+
+  <div id="loginView">
+    <p id="errMsg" class="err hidden"></p>
+    <input id="email" type="email" placeholder="Email Bungkusin" value="justinsaefullah@gmail.com" />
+    <input id="password" type="password" placeholder="Kata Sandi" value="password123" />
+    <button id="loginBtn" class="btn">Masuk</button>
+    <p style="text-align:center; margin-top:12px; font-size:11px; color:#94a3b8;">
+      Belum punya akun?
+      <a href="http://localhost:3000/register" target="_blank" style="color:#7cb3ff; text-decoration:none; font-weight:500;">Daftar di Website →</a>
+    </p>
+  </div>
+
+  <div id="appsView" class="hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span id="pkgName" class="badge">PREMIUM</span>
+      <span id="pkgType" style="font-size:11px; color:#94a3b8;">Bersama</span>
+    </div>
+    <input id="searchApp" type="text" placeholder="Cari aplikasi..." style="margin-bottom:4px; padding:8px 10px;" />
+    <div id="appsGrid" class="grid"></div>
+    <a href="http://localhost:3000/dashboard" target="_blank" class="footer-link">Buka Dashboard Bungkusin →</a>
+  </div>
+
+  </div>
+
+  <!-- Logout Confirmation Modal -->
+  <div id="logoutModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <p style="font-size:13px; font-weight:500; margin-bottom:6px;">Konfirmasi Keluar</p>
+      <p style="font-size:11px; color:#94a3b8; margin-bottom:14px;">Apakah Anda yakin ingin keluar dari akun Bungkusin?</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button id="cancelLogoutBtn" class="btn-out" style="padding:7px 14px;">Batal</button>
+        <button id="confirmLogoutBtn" class="btn" style="width:auto; padding:7px 14px;">Ya, Keluar</button>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

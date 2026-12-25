@@ -1,0 +1,187 @@
+@import url("https://fonts.cdnfonts.com/css/product-sans");
+@import "tailwindcss";
+
+:root {
+  --background: #060913;
+  --foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Product Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Product Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.tracking-tight,
+.tracking-tighter {
+  letter-spacing: 0;
+}
+
+.font-semibold,
+.font-bold,
+.font-extrabold,
+.font-black,
+strong,
+b,
+h1,
+h2,
+h3 {
+  font-weight: 500 !important;
+}
+
+.liquid-glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)) !important;
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Liquid Glass Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 179, 255, 0.4);
+}
+
+.logo-brand {
+  filter: hue-rotate(80deg) saturate(1.3) brightness(1.1);
+  transform: scale(0.8);
+}
+
+/* Automatic Light Mode based on OS preference or manual data-theme="light" */
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) {
+    --background: #f4f7fb;
+    --foreground: #0f172a;
+  }
+}
+
+html[data-theme="light"] {
+  --background: #f4f7fb;
+  --foreground: #0f172a;
+}
+
+html[data-theme="light"] .liquid-glass {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.55)) !important;
+    border: 1px solid rgba(15, 23, 42, 0.1) !important;
+    box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    color: #0f172a !important;
+  }
+
+  html[data-theme="light"] .bg-\[\#060913\],
+  html[data-theme="light"] .bg-\[\#060913\]\/95,
+  html[data-theme="light"] .bg-\[\#060913\]\/90,
+  html[data-theme="light"] .bg-\[\#060913\]\/75,
+  html[data-theme="light"] .bg-\[\#090d1a\],
+  html[data-theme="light"] .bg-\[\#09090b\] {
+    background-color: #f4f7fb !important;
+    color: #0f172a !important;
+  }
+
+  html[data-theme="light"] .text-white {
+    color: #0f172a !important;
+  }
+
+  html[data-theme="light"] .text-\[\#060913\],
+  html[data-theme="light"] .bg-emerald-500 {
+    color: #ffffff !important;
+  }
+
+  html[data-theme="light"] .bg-clip-text {
+    -webkit-text-fill-color: #0f172a !important;
+    color: #0f172a !important;
+  }
+
+  html[data-theme="light"] .text-blue-300 {
+    -webkit-text-fill-color: #2563eb !important;
+    color: #2563eb !important;
+  }
+
+  html[data-theme="light"] .from-\[\#161324\] {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(241, 245, 249, 0.7)) !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+  }
+
+  html[data-theme="light"] .text-zinc-200,
+  html[data-theme="light"] .text-slate-200 {
+    color: #1e293b !important;
+  }
+
+  html[data-theme="light"] .text-zinc-300,
+  html[data-theme="light"] .text-slate-300 {
+    color: #334155 !important;
+  }
+
+  html[data-theme="light"] .text-zinc-400,
+  html[data-theme="light"] .text-slate-400 {
+    color: #64748b !important;
+  }
+
+  html[data-theme="light"] .bg-white\/5 {
+    background-color: rgba(15, 23, 42, 0.04) !important;
+  }
+
+  html[data-theme="light"] .bg-white\/10 {
+    background-color: rgba(15, 23, 42, 0.08) !important;
+  }
+
+  html[data-theme="light"] .hover\:bg-white\/10:hover,
+  html[data-theme="light"] .hover\:bg-white\/15:hover {
+    background-color: rgba(15, 23, 42, 0.08) !important;
+  }
+
+  html[data-theme="light"] .hover\:text-white:hover {
+    color: #0f172a !important;
+  }
+
+  html[data-theme="light"] .hover\:text-red-500:hover {
+    color: #ef4444 !important;
+  }
+
+  html[data-theme="light"] .border-white\/10,
+  html[data-theme="light"] .border-white\/15,
+  html[data-theme="light"] .border-zinc-800,
+  html[data-theme="light"] .border-zinc-800\/80 {
+    border-color: rgba(15, 23, 42, 0.12) !important;
+  }
+
+  html[data-theme="light"] .divide-zinc-800\/70 > :not(:last-child) {
+    border-color: rgba(15, 23, 42, 0.06) !important;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.04);
+  }
+
+  html[data-theme="light"] ::-webkit-scrollbar-thumb {
+    background: rgba(15, 23, 42, 0.18);
+    border-color: rgba(15, 23, 42, 0.1);
+  }

@@ -1,0 +1,170 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(cuid())
+  name          String
+  email         String         @unique
+  whatsapp      String?
+  passwordHash  String
+  role          String         @default("MEMBER")
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  subscriptions Subscription[]
+  orders        Order[]
+  appRequests   AppRequest[]
+  feedbacks     Feedback[]
+  activityLogs  ActivityLog[]
+  redeemCodes   RedeemCode[]
+}
+
+model Package {
+  id            String         @id @default(cuid())
+  slug          String         @unique
+  name          String
+  tagline       String
+  originalPrice Int
+  price         Int
+  privatePrice  Int            @default(0)
+  extendedTier  String
+  codingTokens  String
+  isLimited     Boolean        @default(false)
+  limitedSeats  Int?
+  features      String
+  apps          String
+  createdAt     DateTime       @default(now())
+
+  subscriptions Subscription[]
+  orders        Order[]
+  redeemCodes   RedeemCode[]
+}
+
+model Subscription {
+  id          String   @id @default(cuid())
+  userId      String
+  packageId   String
+  accountType String   @default("SHARED")
+  status      String   @default("ACTIVE")
+  startDate DateTime @default(now())
+  endDate   DateTime
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  package   Package  @relation(fields: [packageId], references: [id])
+}
+
+model Order {
+  id            String   @id @default(cuid())
+  invoiceNumber String   @unique
+  userId        String
+  packageId     String
+  accountType   String   @default("SHARED")
+  amount        Int
+  discount      Int      @default(0)
+  voucherCode   String?
+  adminFee      Int      @default(1100)
+  totalAmount   Int
+  paymentMethod String   @default("QRIS by ShopeePay")
+  status        String   @default("PAID")
+  createdAt     DateTime @default(now())
+
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  package       Package  @relation(fields: [packageId], references: [id])
+}
+
+model Voucher {
+  id              String  @id @default(cuid())
+  code            String  @unique
+  discountAmount  Int
+  validFor        String
+  isActive        Boolean @default(true)
+}
+
+model RedeemCode {
+  id        String    @id @default(cuid())
+  code      String    @unique
+  packageId String
+  isUsed    Boolean   @default(false)
+  usedById  String?
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  package   Package   @relation(fields: [packageId], references: [id])
+  usedBy    User?     @relation(fields: [usedById], references: [id])
+}
+
+model AppRequest {
+  id        String   @id @default(cuid())
+  userId    String
+  appName   String
+  appUrl    String?
+  reason    String
+  status    String   @default("PENDING")
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Feedback {
+  id        String   @id @default(cuid())
+  userId    String
+  rating    Int
+  category  String
+  message   String
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ActivityLog {
+  id          String   @id @default(cuid())
+  userId      String
+  action      String
+  description String
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime @default(now())
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Announcement {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  type      String   @default("INFO")
+  createdAt DateTime @default(now())
+}
+
+model AppAccount {
+  id          String   @id @default(cuid())
+  appName     String
+  accountType String   @default("SHARED")
+  label       String
+  cookiesJson String
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model BotFaq {
+  id        String   @id @default(cuid())
+  topic     String   @unique
+  reply     String
+  createdAt DateTime @default(now())
+}
+
+model ChatMessage {
+  id         String   @id @default(cuid())
+  sessionId  String
+  senderName String   @default("Guest")
+  sender     String
+  text       String
+  createdAt  DateTime @default(now())
+}
