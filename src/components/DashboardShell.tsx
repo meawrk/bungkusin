@@ -108,7 +108,7 @@ export default function DashboardShell({ userName, children }: DashboardShellPro
             mobileMenuOpen ? "block" : "hidden"
           } lg:block w-full ${
             desktopSidebarOpen ? "lg:w-64" : "lg:w-[72px]"
-          } shrink-0 rounded-2xl border border-white/10 liquid-glass p-4 h-fit transition-all duration-200`}
+          } shrink-0 rounded-2xl border border-white/10 liquid-glass p-4 h-fit`}
         >
           {/* Brand & User Info (moved from topbar) */}
           <div className="pb-4 mb-4 border-b border-white/10 space-y-3">
