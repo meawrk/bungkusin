@@ -19,6 +19,8 @@ import {
   Menu,
   Info,
   ShieldCheck,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from "lucide-react";
 import FloatingNav from "./FloatingNav";
 import ThemeToggle from "./ThemeToggle";
@@ -45,6 +47,7 @@ export default function DashboardShell({ userName, children }: DashboardShellPro
   const router = useRouter();
   const [supportOpen, setSupportOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
   const [logoutOpen, setLogoutOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -90,16 +93,28 @@ export default function DashboardShell({ userName, children }: DashboardShellPro
         <aside
           className={`${
             mobileMenuOpen ? "block" : "hidden"
-          } lg:block w-full lg:w-64 shrink-0 rounded-2xl border border-white/10 liquid-glass p-4 h-fit`}
+          } ${
+            desktopSidebarOpen ? "lg:block" : "lg:hidden"
+          } w-full lg:w-64 shrink-0 rounded-2xl border border-white/10 liquid-glass p-4 h-fit`}
         >
           {/* Brand & User Info (moved from topbar) */}
           <div className="pb-4 mb-4 border-b border-white/10 space-y-3">
-            <Link href="/dashboard" className="flex items-center gap-2 font-extrabold text-lg">
-              <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#7cb3ff] to-[#4f8cff] flex items-center justify-center text-[#060913] font-bold text-sm">
-                B
-              </span>
-              <span>Bungkusin</span>
-            </Link>
+            <div className="flex items-center justify-between gap-2">
+              <Link href="/dashboard" className="flex items-center gap-2 font-extrabold text-lg">
+                <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#7cb3ff] to-[#4f8cff] flex items-center justify-center text-[#060913] font-bold text-sm">
+                  B
+                </span>
+                <span>Bungkusin</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setDesktopSidebarOpen(false)}
+                title="Sembunyikan Sidebar"
+                className="hidden lg:inline-flex p-1.5 rounded-lg border border-white/10 bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10 transition cursor-pointer"
+              >
+                <PanelLeftClose className="w-4 h-4" />
+              </button>
+            </div>
 
             <div className="flex items-center justify-between gap-2 rounded-xl bg-white/5 border border-white/10 px-3 py-2">
               <span className="text-xs font-semibold text-white truncate block">
@@ -147,7 +162,21 @@ export default function DashboardShell({ userName, children }: DashboardShellPro
         </aside>
 
         {/* Main Content */}
-        <main className="w-full flex-1 min-w-0">{children}</main>
+        <main className="w-full flex-1 min-w-0">
+          {!desktopSidebarOpen && (
+            <div className="hidden lg:flex mb-4">
+              <button
+                type="button"
+                onClick={() => setDesktopSidebarOpen(true)}
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 backdrop-blur-md px-3.5 py-2 text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 transition cursor-pointer"
+              >
+                <PanelLeftOpen className="w-4 h-4 text-[#7cb3ff]" />
+                <span>Tampilkan Menu</span>
+              </button>
+            </div>
+          )}
+          {children}
+        </main>
       </div>
 
       {/* Floating Action Bar (Home, Info, Chat / Layanan Bantuan) */}
