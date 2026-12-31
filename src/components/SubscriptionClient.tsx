@@ -228,7 +228,10 @@ export default function SubscriptionClient({
                   </div>
 
                   <p className="text-[11px] text-zinc-500 line-through">
-                    Rp{pkg.originalPrice.toLocaleString("id-ID")}
+                    Rp{(accountType === "PRIVATE" && pkg.privatePrice > 0
+                      ? Math.round((pkg.privatePrice * 1.4) / 1000) * 1000
+                      : pkg.originalPrice
+                    ).toLocaleString("id-ID")}
                   </p>
                   <div className="flex items-baseline gap-1 mb-3">
                     <span className="text-xl font-extrabold">

@@ -361,7 +361,16 @@ export default function LandingPage() {
                 <p className="text-xs text-zinc-400 mt-1 min-h-[32px]">{pkg.tagline}</p>
 
                 <div className="mt-5 pb-5 border-b border-zinc-800">
-                  <span className="text-xs text-zinc-500 line-through">{pkg.originalPrice}</span>
+                  <span className="text-xs text-zinc-500 line-through">
+                    {accountType === "PRIVATE"
+                      ? (() => {
+                          const num = parseInt(pkg.privatePrice.replace(/\D/g, ""), 10);
+                          if (!num) return pkg.originalPrice;
+                          const scaled = pkg.privatePrice.includes("rb") ? Math.round(num * 1.4) : Math.round((num * 1.4) / 1000) * 1000;
+                          return pkg.privatePrice.includes("rb") ? `Rp ${scaled}rb` : `Rp${scaled.toLocaleString("id-ID")}`;
+                        })()
+                      : pkg.originalPrice}
+                  </span>
                   <div className="flex items-baseline gap-1 mt-0.5">
                     <span className="text-3xl font-extrabold">
                       {accountType === "PRIVATE" ? pkg.privatePrice : pkg.price}
