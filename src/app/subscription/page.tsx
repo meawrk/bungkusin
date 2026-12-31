@@ -17,6 +17,7 @@ export default async function SubscriptionPage({
   const { paket } = await searchParams;
 
   const packages = await prisma.package.findMany({
+    where: { isActive: true },
     orderBy: { price: "asc" },
   });
 
