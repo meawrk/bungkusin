@@ -100,12 +100,14 @@ export default function DashboardShell({ userName, children }: DashboardShellPro
           {/* Brand & User Info (moved from topbar) */}
           <div className="pb-4 mb-4 border-b border-white/10 space-y-3">
             <div className={`flex items-center ${desktopSidebarOpen ? "justify-between" : "justify-center"} gap-2`}>
-              <Link href="/dashboard" className="flex items-center gap-2 font-extrabold text-lg">
-                <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#7cb3ff] to-[#4f8cff] flex items-center justify-center text-[#060913] font-bold text-sm shrink-0">
-                  B
-                </span>
-                {desktopSidebarOpen && <span>Bungkusin</span>}
-              </Link>
+              {desktopSidebarOpen && (
+                <Link href="/dashboard" className="flex items-center gap-2 font-extrabold text-lg">
+                  <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#7cb3ff] to-[#4f8cff] flex items-center justify-center text-[#060913] font-bold text-sm shrink-0">
+                    B
+                  </span>
+                  <span>Bungkusin</span>
+                </Link>
+              )}
               <button
                 type="button"
                 onClick={() => setDesktopSidebarOpen(!desktopSidebarOpen)}
