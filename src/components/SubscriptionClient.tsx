@@ -190,7 +190,17 @@ export default function SubscriptionClient({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+        <div
+          className={`grid grid-cols-1 md:grid-cols-2 ${
+            packages.length === 1
+              ? "xl:grid-cols-1"
+              : packages.length === 2
+                ? "xl:grid-cols-2"
+                : packages.length === 3
+                  ? "xl:grid-cols-3"
+                  : "xl:grid-cols-4"
+          } gap-3`}
+        >
           {packages.map((pkg) => {
             const isSelected = pkg.slug === selectedSlug;
             return (
