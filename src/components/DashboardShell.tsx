@@ -48,6 +48,19 @@ export default function DashboardShell({ userName, children }: DashboardShellPro
   const [supportOpen, setSupportOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("bungkusin_sidebar_open");
+    if (saved === "false") setDesktopSidebarOpen(false);
+  }, []);
+
+  function toggleDesktopSidebar() {
+    setDesktopSidebarOpen((prev) => {
+      const next = !prev;
+      localStorage.setItem("bungkusin_sidebar_open", String(next));
+      return next;
+    });
+  }
   const [logoutOpen, setLogoutOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -110,7 +123,7 @@ export default function DashboardShell({ userName, children }: DashboardShellPro
               )}
               <button
                 type="button"
-                onClick={() => setDesktopSidebarOpen(!desktopSidebarOpen)}
+                onClick={toggleDesktopSidebar}
                 title={desktopSidebarOpen ? "Sembunyikan Sidebar" : "Tampilkan Sidebar"}
                 className="hidden lg:inline-flex p-1.5 rounded-lg border border-white/10 bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10 transition cursor-pointer"
               >
