@@ -673,7 +673,7 @@ export default function BackofficeClient({
                     }}
                     className="w-full rounded-xl bg-gradient-to-r from-[#7cb3ff] to-[#4f8cff] text-[#060913] font-bold text-xs py-2 hover:opacity-90 transition cursor-pointer"
                   >
-                    Simpan Perubahan {pkg.name}
+                    Simpan
                   </button>
                 </div>
                 );
