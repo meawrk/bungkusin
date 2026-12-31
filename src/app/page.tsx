@@ -94,6 +94,7 @@ export default function LandingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [scrolled, setScrolled] = useState(false);
   const [appTabs, setAppTabs] = useState<Record<string, string[]>>(APP_TABS);
+  const [pricingPackages, setPricingPackages] = useState(PACKAGES);
 
   useEffect(() => {
     fetch("/api/packages")
@@ -108,7 +109,34 @@ export default function LandingPage() {
               nextTabs[p.name] = [];
             }
           }
-          setAppTabs((prev) => ({ ...prev, ...nextTabs }));
+          setAppTabs(nextTabs);
+          const colorMap: Record<string, string> = {
+            education: "text-emerald-400",
+            premium: "text-blue-400",
+            exclusive: "text-amber-400",
+            platinum: "text-blue-300",
+          };
+          setPricingPackages(
+            d.packages.map((p: { slug: string; name: string; tagline: string; originalPrice: number; price: number; privatePrice: number; features: string }) => {
+              let parsedFeatures: string[] = [];
+              try {
+                parsedFeatures = JSON.parse(p.features);
+              } catch {
+                parsedFeatures = [];
+              }
+              return {
+                slug: p.slug,
+                name: p.name,
+                color: colorMap[p.slug] || "text-blue-400",
+                tagline: p.tagline,
+                originalPrice: `Rp${Number(p.originalPrice).toLocaleString("id-ID")}`,
+                price: `Rp ${Number(p.price).toLocaleString("id-ID")}`,
+                privatePrice: `Rp ${Number(p.privatePrice || p.price).toLocaleString("id-ID")}`,
+                popular: p.slug === "premium",
+                features: parsedFeatures.map((text: string) => ({ text, ok: true })),
+              };
+            })
+          );
         }
       })
       .catch(() => {});
@@ -348,8 +376,8 @@ export default function LandingPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {PACKAGES.map((pkg) => (
+        <div className={`grid grid-cols-1 sm:grid-cols-2 ${pricingPackages.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} gap-6`}>
+          {pricingPackages.map((pkg) => (
             <div
               key={pkg.slug}
               className={`rounded-2xl border p-6 flex flex-col justify-between liquid-glass ${
