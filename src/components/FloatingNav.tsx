@@ -412,7 +412,7 @@ export default function FloatingNav({ homeHref = "/" }: { homeHref?: string }) {
 
       {/* Banner Layanan Bantuan di atas FAB */}
       {!open && showBanner && (
-        <div className="w-[min(16rem,calc(100vw-1.5rem))] rounded-2xl bg-[#060913]/90 backdrop-blur-xl border border-white/15 p-3.5 shadow-2xl">
+        <div className="hidden sm:block w-[min(16rem,calc(100vw-1.5rem))] rounded-2xl bg-[#060913]/90 backdrop-blur-xl border border-white/15 p-3.5 shadow-2xl">
           <div className="flex items-center justify-between mb-1.5">
             <span className="rounded-full bg-gradient-to-r from-[#7cb3ff] to-[#4f8cff] text-[#060913] px-2.5 py-0.5 text-[10px] font-bold">
               Layanan Bantuan

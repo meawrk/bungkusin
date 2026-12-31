@@ -1,7 +1,7 @@
-import { redirect } from "next/navigation";
+import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import DashboardShell from "@/components/DashboardShell";
-import { PlayCircle, Globe } from "lucide-react";
+import { PlayCircle, Globe, ArrowLeft } from "lucide-react";
 
 const GUIDES = [
   {
@@ -18,15 +18,13 @@ const GUIDES = [
 
 export default async function TutorialPage() {
   const user = await getCurrentUser();
-  if (!user) redirect("/login");
 
-  return (
-    <DashboardShell userName={user.name}>
+  const content = (
       <div className="rounded-2xl border border-zinc-800/80 liquid-glass p-4 sm:p-6 space-y-6">
         <div className="flex items-center gap-2.5 pb-4 border-b border-zinc-800">
           <PlayCircle className="w-5 h-5 text-blue-400" />
           <h1 className="text-base font-bold">
-            Panduan & Video Tutorial
+            Panduan &amp; Video Tutorial
           </h1>
         </div>
 
@@ -49,6 +47,24 @@ export default async function TutorialPage() {
           ))}
         </div>
       </div>
-    </DashboardShell>
+  );
+
+  if (user) {
+    return <DashboardShell userName={user.name}>{content}</DashboardShell>;
+  }
+
+  return (
+    <div className="min-h-screen bg-[#060913] text-white px-4 py-10">
+      <div className="mx-auto max-w-4xl space-y-4">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-xs text-zinc-400 hover:text-white transition"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Kembali ke Beranda</span>
+        </Link>
+        {content}
+      </div>
+    </div>
   );
 }

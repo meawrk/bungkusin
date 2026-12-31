@@ -158,19 +158,27 @@ export default function LandingPage() {
           <div className="flex items-center gap-2">
             <Link
               href="/login"
-              className="rounded-full bg-gradient-to-r from-[#7cb3ff] to-[#4f8cff] text-[#060913] text-xs font-semibold px-3 sm:px-4 py-1.5 hover:opacity-90 transition"
+              className="rounded-full bg-gradient-to-r from-[#7cb3ff] to-[#4f8cff] text-[#060913] text-xs font-semibold px-2.5 sm:px-4 py-1.5 hover:opacity-90 transition"
             >
               Masuk
             </Link>
             <Link
               href="/register"
-              className="hidden sm:inline-flex rounded-full border border-white/15 bg-white/5 text-white text-xs font-medium px-4 py-1.5 hover:bg-white/10 transition"
+              className="inline-flex rounded-full border border-white/15 bg-white/5 text-white text-xs font-medium px-2.5 sm:px-4 py-1.5 hover:bg-white/10 transition"
             >
               Daftar
             </Link>
             <ThemeToggle />
           </div>
         </div>
+        {/* Mobile quick nav */}
+        <nav className="md:hidden mx-auto max-w-4xl mt-2 flex items-center justify-center gap-3 rounded-full border border-white/10 bg-[#060913]/80 backdrop-blur-xl px-4 py-1.5 text-[11px] font-medium text-slate-300">
+          <a href="#fitur" className="hover:text-white transition">Fitur</a>
+          <a href="#harga" className="hover:text-white transition">Harga</a>
+          <a href="#layanan" className="hover:text-white transition">Layanan</a>
+          <a href="#faq" className="hover:text-white transition">FAQ</a>
+          <Link href="/tutorial" className="hover:text-white transition">Tutorial</Link>
+        </nav>
       </header>
 
       {/* Previous Navbar (disimpan untuk fallback)
@@ -296,49 +304,6 @@ export default function LandingPage() {
               <p className="text-sm text-zinc-400">{item.desc}</p>
             </div>
           ))}
-        </div>
-        </Reveal>
-      </section>
-
-      {/* Best Deal Platinum */}
-      <section className="mx-auto max-w-5xl px-4 py-10">
-        <Reveal>
-        <div className="rounded-2xl border border-blue-500/30 bg-gradient-to-br from-[#161324] via-[#121216] to-[#0f172a] p-8 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div>
-            <span className="inline-block rounded-full border border-amber-400/40 bg-amber-400/15 text-amber-300 text-[10px] font-extrabold px-3 py-1 mb-3">
-              LIMITED 500 USER
-            </span>
-            <h3 className="text-2xl font-extrabold text-blue-300">PLATINUM</h3>
-            <p className="text-xs text-zinc-400 mt-1 max-w-md">
-              Paket paling stabil dengan prioritas akun sepi &amp; anti-limit.
-            </p>
-            <div className="mt-4 flex items-baseline gap-3">
-              <span className="text-sm text-zinc-500 line-through">Rp300.000</span>
-              <span className="text-3xl font-extrabold">Rp 199rb</span>
-              <span className="text-xs text-zinc-400">/bulan</span>
-            </div>
-          </div>
-
-          <div className="space-y-2.5 text-sm text-zinc-300">
-            {[
-              "Semua aplikasi di Paket Exclusive (termasuk Vidio)",
-              "Prioritas akun sepi & anti-limit",
-              "Support Paket Bersama & Pribadi",
-            ].map((f) => (
-              <div key={f} className="flex items-center gap-2.5">
-                <Check className="w-4 h-4 text-blue-400 shrink-0" />
-                <span>{f}</span>
-              </div>
-            ))}
-            <div className="pt-3">
-              <Link
-                href="/subscription"
-                className="inline-block rounded-xl bg-gradient-to-r from-[#7cb3ff] to-[#4f8cff] text-[#060913] font-bold text-xs px-6 py-3 hover:opacity-90 transition"
-              >
-                Mulai Berlangganan
-              </Link>
-            </div>
-          </div>
         </div>
         </Reveal>
       </section>
@@ -643,7 +608,13 @@ export default function LandingPage() {
 
           <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-zinc-500">
             <p>© 2026 Bungkusin. All rights reserved.</p>
-            <p>Dibuat untuk produktivitas maksimal.</p>
+            <div className="flex items-center gap-4">
+              <Link href="/terms" className="hover:text-white transition">
+                Syarat &amp; Ketentuan
+              </Link>
+              <span>•</span>
+              <p>Dibuat untuk produktivitas maksimal.</p>
+            </div>
           </div>
         </div>
       </footer>
