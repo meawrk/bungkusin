@@ -127,9 +127,9 @@ export default function SubscriptionClient({
   }
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+    <div className="flex flex-col xl:flex-row gap-5 items-start">
       {/* Left: Pilih Paket */}
-      <div className="xl:col-span-8 rounded-2xl border border-zinc-800/80 liquid-glass p-4 sm:p-6">
+      <div className="w-full xl:flex-1 min-w-0 rounded-2xl border border-zinc-800/80 liquid-glass p-4 sm:p-6">
         <h1 className="text-base font-bold pb-4 border-b border-zinc-800">
           Pilih Paket
         </h1>
@@ -427,7 +427,7 @@ export default function SubscriptionClient({
       </div>
 
       {/* Right: Detail Pesanan */}
-      <div className="xl:col-span-4 rounded-2xl border border-zinc-800/80 liquid-glass p-4 sm:p-6 h-fit">
+      <div className="w-full xl:w-[360px] shrink-0 rounded-2xl border border-zinc-800/80 liquid-glass p-4 sm:p-6 h-fit">
         <h2 className="text-sm font-bold pb-4 border-b border-zinc-800">
           Detail Pesanan
         </h2>
