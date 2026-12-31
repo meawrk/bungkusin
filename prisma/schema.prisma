@@ -36,6 +36,7 @@ model Package {
   extendedTier  String
   codingTokens  String
   isLimited     Boolean        @default(false)
+  isActive      Boolean        @default(true)
   limitedSeats  Int?
   features      String
   apps          String

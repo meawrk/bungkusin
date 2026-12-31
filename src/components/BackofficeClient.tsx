@@ -137,6 +137,13 @@ export default function BackofficeClient({
   const [adminReply, setAdminReply] = useState("");
   const [qrisImage, setQrisImage] = useState("");
   const [qrisSaving, setQrisSaving] = useState(false);
+  const [newPkgName, setNewPkgName] = useState("");
+  const [newPkgTagline, setNewPkgTagline] = useState("");
+  const [newPkgOriginalPrice, setNewPkgOriginalPrice] = useState("");
+  const [newPkgPrice, setNewPkgPrice] = useState("");
+  const [newPkgPrivatePrice, setNewPkgPrivatePrice] = useState("");
+  const [newPkgApps, setNewPkgApps] = useState("");
+  const [addingPkg, setAddingPkg] = useState(false);
 
   useEffect(() => {
     fetch("/api/backoffice/qris")
@@ -447,18 +454,136 @@ export default function BackofficeClient({
         )}
 
         {tab === "packages" && isOwner && (
-          <div className="space-y-4">
+          <div className="space-y-5">
             {pkgMsg && (
               <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/30 px-4 py-2.5 text-xs text-emerald-400">
                 {pkgMsg}
               </div>
             )}
+
+            {/* Form Tambah Paket Baru */}
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                setAddingPkg(true);
+                setPkgMsg("");
+                try {
+                  const res = await fetch("/api/backoffice/packages", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      name: newPkgName,
+                      tagline: newPkgTagline,
+                      originalPrice: Number(newPkgOriginalPrice) || 0,
+                      price: Number(newPkgPrice) || 0,
+                      privatePrice: Number(newPkgPrivatePrice) || 0,
+                      appsList: newPkgApps,
+                    }),
+                  });
+                  const data = await res.json();
+                  if (res.ok && data.package) {
+                    setPackages((prev) => [...prev, { ...data.package, appsList: newPkgApps }]);
+                    setNewPkgName("");
+                    setNewPkgTagline("");
+                    setNewPkgOriginalPrice("");
+                    setNewPkgPrice("");
+                    setNewPkgPrivatePrice("");
+                    setNewPkgApps("");
+                    setPkgMsg(`Paket ${data.package.name} berhasil ditambahkan!`);
+                  }
+                } finally {
+                  setAddingPkg(false);
+                }
+              }}
+              className="rounded-2xl liquid-glass p-5 space-y-3"
+            >
+              <h3 className="text-xs font-bold text-white">Tambah Paket Baru</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                <input
+                  required
+                  value={newPkgName}
+                  onChange={(e) => setNewPkgName(e.target.value)}
+                  placeholder="Nama Paket (misal: PLATINUM)"
+                  className="rounded-lg bg-white/5 border border-white/15 px-3 py-2 text-xs text-white outline-none focus:border-[#7cb3ff]"
+                />
+                <input
+                  value={newPkgTagline}
+                  onChange={(e) => setNewPkgTagline(e.target.value)}
+                  placeholder="Tagline singkat"
+                  className="rounded-lg bg-white/5 border border-white/15 px-3 py-2 text-xs text-white outline-none focus:border-[#7cb3ff]"
+                />
+                <input
+                  value={newPkgApps}
+                  onChange={(e) => setNewPkgApps(e.target.value)}
+                  placeholder="Aplikasi (pisahkan koma: ChatGPT, Netflix)"
+                  className="rounded-lg bg-white/5 border border-white/15 px-3 py-2 text-xs text-white outline-none focus:border-[#7cb3ff]"
+                />
+                <input
+                  type="number"
+                  value={newPkgOriginalPrice}
+                  onChange={(e) => setNewPkgOriginalPrice(e.target.value)}
+                  placeholder="Harga Coret (Rp)"
+                  className="rounded-lg bg-white/5 border border-white/15 px-3 py-2 text-xs text-white outline-none focus:border-[#7cb3ff]"
+                />
+                <input
+                  type="number"
+                  required
+                  value={newPkgPrice}
+                  onChange={(e) => setNewPkgPrice(e.target.value)}
+                  placeholder="Harga Bersama (Rp)"
+                  className="rounded-lg bg-white/5 border border-white/15 px-3 py-2 text-xs text-white outline-none focus:border-[#7cb3ff]"
+                />
+                <input
+                  type="number"
+                  value={newPkgPrivatePrice}
+                  onChange={(e) => setNewPkgPrivatePrice(e.target.value)}
+                  placeholder="Harga Pribadi (Rp)"
+                  className="rounded-lg bg-white/5 border border-white/15 px-3 py-2 text-xs text-white outline-none focus:border-[#7cb3ff]"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={addingPkg}
+                className="rounded-xl bg-gradient-to-r from-[#7cb3ff] to-[#4f8cff] text-[#060913] font-bold text-xs px-5 py-2 hover:opacity-90 transition cursor-pointer disabled:opacity-50"
+              >
+                {addingPkg ? "Menambahkan..." : "+ Tambah Paket"}
+              </button>
+            </form>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {packages.map((pkg, idx) => (
-                <div key={pkg.id} className="rounded-2xl liquid-glass p-5 space-y-3.5">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-bold text-[#7cb3ff]">{pkg.name}</h3>
-                    <span className="text-[11px] text-zinc-400">/{pkg.slug}</span>
+              {packages.map((pkg, idx) => {
+                const isVisible = (pkg as { isActive?: boolean }).isActive !== false;
+                return (
+                <div key={pkg.id} className={`rounded-2xl liquid-glass p-5 space-y-3.5 ${!isVisible ? "opacity-60" : ""}`}>
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <h3 className="text-sm font-bold text-[#7cb3ff]">{pkg.name}</h3>
+                      <span className="text-[11px] text-zinc-400">/{pkg.slug}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const nextActive = !isVisible;
+                        const res = await fetch("/api/backoffice/packages", {
+                          method: "PATCH",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({ id: pkg.id, isActive: nextActive }),
+                        });
+                        if (res.ok) {
+                          const next = [...packages];
+                          (next[idx] as { isActive?: boolean }).isActive = nextActive;
+                          setPackages(next);
+                          setPkgMsg(`Paket ${pkg.name} ${nextActive ? "ditampilkan" : "disembunyikan"} di landing page.`);
+                        }
+                      }}
+                      className={`rounded-lg px-3 py-1.5 text-[11px] font-bold transition cursor-pointer ${
+                        isVisible
+                          ? "bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25"
+                          : "bg-zinc-800 border border-white/15 text-zinc-400 hover:text-white"
+                      }`}
+                    >
+                      {isVisible ? "Tampil di Web" : "Disembunyikan"}
+                    </button>
                   </div>
 
                   <div className="grid grid-cols-3 gap-2.5">
@@ -551,7 +676,8 @@ export default function BackofficeClient({
                     Simpan Perubahan {pkg.name}
                   </button>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}
