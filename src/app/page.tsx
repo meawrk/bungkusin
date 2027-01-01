@@ -200,7 +200,13 @@ export default function LandingPage() {
           </div>
         </div>
         {/* Mobile quick nav */}
-        <nav className="md:hidden mx-auto max-w-4xl mt-2 flex items-center justify-center gap-3 rounded-full border border-white/10 liquid-glass px-4 py-1.5 text-[11px] font-medium text-slate-300">
+        <nav
+          className={`md:hidden mx-auto max-w-4xl mt-2 flex items-center justify-center gap-3 rounded-full border px-4 py-1.5 text-[11px] font-medium text-slate-300 transition-all duration-300 ${
+            scrolled
+              ? "bg-[#060913]/75 backdrop-blur-xl border-white/15 shadow-lg shadow-black/30"
+              : "bg-white/5 backdrop-blur-md border-white/15"
+          }`}
+        >
           <a href="#fitur" className="hover:text-white transition">Fitur</a>
           <a href="#harga" className="hover:text-white transition">Harga</a>
           <a href="#layanan" className="hover:text-white transition">Layanan</a>
